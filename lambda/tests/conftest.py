@@ -5,7 +5,6 @@ import boto3
 import moto
 import pytest
 
-
 # constants for mock data
 AWS_REGION = "us-west-2"
 BUCKET_NAME = "cloudtrail_logs"
@@ -75,7 +74,7 @@ def setup_ses(ses):
 
 @pytest.fixture(scope="session", autouse=True)
 def mock_aws_data():
-    with moto.mock_iam(), moto.mock_s3(), moto.mock_ses():
+    with moto.mock_aws():
         iam = boto3.client("iam")
         setup_iam(iam)
         s3 = boto3.client("s3", region_name=AWS_REGION)

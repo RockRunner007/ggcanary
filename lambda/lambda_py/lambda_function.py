@@ -9,7 +9,6 @@ import boto3
 from .notifiers import NOTIFIER_CLASSES
 from .types import LogRecord, ReportEntry
 
-
 USERNAME_TO_TRACK = os.environ["GGCANARY_USER_PREFIX"]
 LAMBDA_PARAMETERS_PATH = "./builds/ggcanary_lambda_parameters.json"
 
