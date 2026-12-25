@@ -15,7 +15,7 @@ resource "local_sensitive_file" "notifier_parameters" {
 module "lambda_function" {
 
   source  = "terraform-aws-modules/lambda/aws"
-  version = "3.2.0"
+  version = "8.13.4"
   depends_on = [
     local_sensitive_file.notifier_parameters
   ]
