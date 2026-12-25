@@ -13,6 +13,7 @@ LOGFILE_W_GGCANARY = "logs_w_ggcanary.json.gz"
 
 # env variables for the lambda
 os.environ["GGCANARY_USER_PREFIX"] = "ggcanary"
+os.environ["GGCANARY_BUCKET_OWNER"] = "123456789012"  # moto account id
 
 # avoid using real aws credentials
 os.environ["AWS_ACCESS_KEY_ID"] = "testing"

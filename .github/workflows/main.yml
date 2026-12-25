@@ -20,15 +20,15 @@ jobs:
       - name: Install dependencies
         run: |
           cd lambda
-          python -m pip install --upgrade pip
-          python -m pip install --upgrade pipenv
-          pipenv install --dev --skip-lock
+          python -m pip install --only-binary :all: --require-hashes -r ../.github/requirements/pipenv.txt
+          pipenv verify
+          pipenv sync --dev
 
       - name: Test
         run: |
           make -C lambda coverage
 
-      - uses: codecov/codecov-action@v6
+      - uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
         with:
           file: lambda/coverage.xml
           flags: unittests
@@ -49,9 +49,9 @@ jobs:
       - name: Install dependencies
         run: |
           cd lambda
-          python -m pip install --upgrade pip
-          python -m pip install --upgrade pipenv
-          pipenv install --dev --skip-lock
+          python -m pip install --only-binary :all: --require-hashes -r ../.github/requirements/pipenv.txt
+          pipenv verify
+          pipenv sync --dev
 
       - name: Lint
         run: |
@@ -63,11 +63,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install dependencies
-        run: |
-          curl -L https://releases.hashicorp.com/terraform/1.1.8/terraform_1.1.8_linux_amd64.zip -o terraform.zip
-          unzip terraform.zip
-          mv terraform /usr/local/bin
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.1.8
+          terraform_wrapper: false
 
       - name: Lint Terraform
         run: |
