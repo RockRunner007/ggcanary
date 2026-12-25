@@ -2,6 +2,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test-lambda:
     name: Test AWS lambda
