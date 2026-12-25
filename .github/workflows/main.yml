@@ -7,7 +7,7 @@ jobs:
     name: Test AWS lambda
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v1
@@ -36,7 +36,7 @@ jobs:
     name: Lint AWS lambda
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v1
@@ -58,7 +58,7 @@ jobs:
     name: Lint Terraform
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Install dependencies
         run: |
@@ -74,7 +74,7 @@ jobs:
     name: Check for secrets with ggshield
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # fetch all history so multiple commits can be scanned
 
@@ -91,7 +91,7 @@ jobs:
     name: Check for iac vulnerabilities with ggshield
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: GitGuardian iac scan test
         uses: GitGuardian/gg-shield/actions/iac@main
