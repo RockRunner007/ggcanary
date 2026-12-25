@@ -67,4 +67,8 @@ resource "aws_dynamodb_table" "dynamodb-terraform-state-lock" {
   server_side_encryption {
     enabled = true
   }
+
+  point_in_time_recovery {
+    enabled = true
+  }
 }
