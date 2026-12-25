@@ -72,7 +72,7 @@ resource "aws_s3_bucket_policy" "terraform-states-storage" {
 }
 
 # Access logs for the bucket above
-resource "aws_s3_bucket" "terraform-states-storage-logs" {
+resource "aws_s3_bucket" "terraform-states-storage-logs" { # NOSONAR: a log bucket does not log to itself
   bucket = "${aws_s3_bucket.terraform-states-storage.bucket}-logs"
 }
 resource "aws_s3_bucket_public_access_block" "terraform-states-storage-logs" {
