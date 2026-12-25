@@ -103,40 +103,41 @@ resource "aws_s3_bucket_lifecycle_configuration" "terraform-states-storage-logs"
     }
   }
 }
+data "aws_iam_policy_document" "terraform-states-storage-logs" {
+  statement {
+    sid       = "DenyNonHttpsAccess"
+    effect    = "Deny"
+    actions   = ["s3:*"]
+    resources = [aws_s3_bucket.terraform-states-storage-logs.arn, "${aws_s3_bucket.terraform-states-storage-logs.arn}/*"]
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+    condition {
+      test     = "Bool"
+      variable = "aws:SecureTransport"
+      values   = ["false"]
+    }
+  }
+  statement {
+    sid       = "AllowS3LogDelivery"
+    effect    = "Allow"
+    actions   = ["s3:PutObject"]
+    resources = ["${aws_s3_bucket.terraform-states-storage-logs.arn}/*"]
+    principals {
+      type        = "Service"
+      identifiers = ["logging.s3.amazonaws.com"]
+    }
+    condition {
+      test     = "ArnLike"
+      variable = "aws:SourceArn"
+      values   = [aws_s3_bucket.terraform-states-storage.arn]
+    }
+  }
+}
 resource "aws_s3_bucket_policy" "terraform-states-storage-logs" {
   bucket = aws_s3_bucket.terraform-states-storage-logs.id
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Sid       = "DenyNonHttpsAccess"
-        Effect    = "Deny"
-        Principal = "*"
-        Action    = "s3:*"
-        Resource = [
-          aws_s3_bucket.terraform-states-storage-logs.arn,
-          "${aws_s3_bucket.terraform-states-storage-logs.arn}/*"
-        ]
-        Condition = {
-          Bool = {
-            "aws:SecureTransport" = "false"
-          }
-        }
-      },
-      {
-        Sid       = "AllowS3LogDelivery"
-        Effect    = "Allow"
-        Principal = { Service = "logging.s3.amazonaws.com" }
-        Action    = "s3:PutObject"
-        Resource  = "${aws_s3_bucket.terraform-states-storage-logs.arn}/*"
-        Condition = {
-          ArnLike = {
-            "aws:SourceArn" = aws_s3_bucket.terraform-states-storage.arn
-          }
-        }
-      }
-    ]
-  })
+  policy = data.aws_iam_policy_document.terraform-states-storage-logs.json
 }
 resource "aws_s3_bucket_logging" "terraform-states-storage" {
   bucket        = aws_s3_bucket.terraform-states-storage.id
