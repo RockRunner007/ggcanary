@@ -10,12 +10,15 @@ from .notifiers import NOTIFIER_CLASSES
 from .types import LogRecord, ReportEntry
 
 USERNAME_TO_TRACK = os.environ["GGCANARY_USER_PREFIX"]
+BUCKET_OWNER = os.environ["GGCANARY_BUCKET_OWNER"]
 LAMBDA_PARAMETERS_PATH = "./builds/ggcanary_lambda_parameters.json"
 
 
 def fetch_log_records(bucket: str, key: str) -> List[Dict]:
     """Return the list of log records from the given ``bucket`` and ``key``."""
-    response = boto3.client("s3").get_object(Bucket=bucket, Key=key)
+    response = boto3.client("s3").get_object(
+        Bucket=bucket, Key=key, ExpectedBucketOwner=BUCKET_OWNER
+    )
     json_data = gzip.decompress(response["Body"].read())
     data = json.loads(json_data)
     return data.get("Records", [])

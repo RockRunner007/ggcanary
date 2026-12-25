@@ -41,7 +41,8 @@ module "lambda_function" {
   publish       = true
 
   environment_variables = {
-    GGCANARY_USER_PREFIX = var.global_prefix,
+    GGCANARY_USER_PREFIX  = var.global_prefix,
+    GGCANARY_BUCKET_OWNER = data.aws_caller_identity.current.account_id,
   }
 
 
