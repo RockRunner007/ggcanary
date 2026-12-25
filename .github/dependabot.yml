@@ -20,6 +20,9 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      - dependency-name: "terraform-aws-modules/lambda/aws"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "terraform"
     directory: "/tf_backend"
     schedule:
